@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node mcp/server.js",
     "setup": "node scripts/install.js",
-    "unregister": "node scripts/install.js --uninstall"
+    "unregister": "node scripts/install.js --uninstall",
+    "doctor": "node scripts/doctor.js"
   },
   "license": "MIT",
   "dependencies": {
@@ -17,5 +18,23 @@
   "type": "module",
   "engines": {
     "node": ">=18"
-  }
+  },
+  "author": "Achyut Rastogi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rastogiachyut/chrome-tab-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "claude",
+    "claude-code",
+    "chrome",
+    "chrome-extension",
+    "tabs",
+    "tab-groups"
+  ],
+  "os": [
+    "linux",
+    "darwin"
+  ]
 }
