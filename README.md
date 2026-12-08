@@ -103,6 +103,12 @@ No build step. Edit a file, then:
 - **MCP server**: restart Claude Code.
 - **Native host**: reload the extension (the browser restarts the host).
 
+## Blog posts
+
+1. [80 tabs, zero trust: why we built our own AI tab manager](blog/01-why-we-built-it.md)
+2. [Organizing 80 Chrome tabs by talking to your terminal](blog/02-how-easy-it-is.md)
+3. [What does an AI tab manager really cost?](blog/03-free-vs-other-tab-managers.md)
+
 ## License
 
 [MIT](LICENSE)
