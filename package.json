@@ -1,0 +1,21 @@
+{
+  "name": "chrome-tab-mcp",
+  "version": "0.1.0",
+  "description": "Claude Code MCP server + Chrome extension to list, open, close and group your Chrome tabs",
+  "main": "mcp/server.js",
+  "scripts": {
+    "start": "node mcp/server.js",
+    "setup": "node scripts/install.js",
+    "unregister": "node scripts/install.js --uninstall"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

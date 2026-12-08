@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Tab Bridge",
+  "version": "0.1.0",
+  "description": "Lets a local Claude Code MCP server list, open, close and group your tabs. Talks only to a native host on this machine.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3OXav63SbJE/E95m/+5rYbR6/v0vPaHlaeDzeKa8y/otDLAAGawY3kj6t3mfJtfgc8ZLifW5nxYqyQ0M7KJRzhiFrhNo6c8RopwU+J3rcWF/SNZkgwGv0762YWtq2Pge/LjKSG31QSnD3dNls5V+8NTbBvUqV9V5ysZzIRWSpAhJM6mGm06eHg0D3yrHkMwHcFteKJ6/7tw8hjtmlEJhTcxhOQDHNtjs11PpE0MKhPuQBCcrWBAjn4Qcj1OinBj10j4qENpCujDv/FtIv17vS8yAtlKF58f1dr4X0iWDJ73dJkuMve7jFWvC/lWOTG2A0EY6BCy5huwpgG83flv1UQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabs", "tabGroups", "nativeMessaging"],
+  "background": { "service_worker": "background.js", "type": "module" }
+}
