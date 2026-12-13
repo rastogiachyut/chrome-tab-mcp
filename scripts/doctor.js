@@ -26,7 +26,7 @@ if (!fs.existsSync(sock)) {
   bad(`No bridge socket at ${sock}. Is the browser open with the 'Claude Tab Bridge' extension loaded and enabled?`);
 } else {
   const s = net.createConnection(sock);
-  const t = setTimeout(() => (bad("Bridge socket exists but the extension did not answer."), s.destroy()), 5000);
+  const t = setTimeout(() => (bad("Bridge socket exists but the extension did not answer."), s.destroy()), 15000);
   s.on("connect", () => s.write(JSON.stringify({ id: 1, method: "list_windows" }) + "\n"));
   s.on("data", (d) => {
     clearTimeout(t);

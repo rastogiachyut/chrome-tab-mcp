@@ -22,7 +22,7 @@ npm install
 npm run setup
 ```
 
-`npm run setup` registers the bridge with every supported browser it finds and adds the `chrome-tabs` MCP server to Claude Code and ZCode (user scope).
+`npm run setup` registers the bridge with every supported browser it finds and adds the `chrome-tabs` MCP server to **both** Claude Code and ZCode (user scope). Either client can be skipped: `--no-claude` / `--no-zcode`.
 
 Then load the extension:
 
@@ -36,7 +36,11 @@ Check that everything is connected:
 npm run doctor
 # ✓ Native host wrapper present
 # ✓ Extension connected: 1 window(s), 42 tab(s)
+# ✓ Registered with Claude Code as "chrome-tabs"
+# ✓ Registered with ZCode as "chrome-tabs" (~/.zcode/cli/config.json)
 ```
+
+Finally, restart the client(s) you want to use — Claude Code, ZCode, or both — and ask for **"list my tabs"**. One extension and one bridge serve every client at the same time; each tool call opens its own socket connection and the response is routed back to whichever client asked.
 
 Restart Claude Code and/or ZCode and ask either one to **"list my tabs"**.
 
@@ -52,7 +56,7 @@ Restart Claude Code and/or ZCode and ask either one to **"list my tabs"**.
 | `npm run doctor` | Check each link: setup, bridge, extension |
 | `npm run unregister` | Remove the bridge registration and the Claude Code MCP entry (then remove the extension yourself) |
 
-## What Claude can do
+## What your assistant can do (Claude Code or ZCode)
 
 | Tool | Description |
 |---|---|
@@ -67,7 +71,7 @@ Restart Claude Code and/or ZCode and ask either one to **"list my tabs"**.
 | `close_group` | Close a group and its tabs (marked destructive) |
 | `move_tabs`, `move_group` | Reorder, or move between windows (e.g. merge windows) |
 
-Closed tabs stay in the browser's **History → Recently closed** (Ctrl/Cmd+H). Claude Code asks for permission before using a tool unless you've allowed it, so you can keep the two closing tools behind a prompt.
+Closed tabs stay in the browser's **History → Recently closed** (Ctrl/Cmd+H). Both Claude Code and ZCode ask for permission before using a tool unless you've allowed it, so you can keep the two closing tools behind a prompt.
 
 ## How it works
 
