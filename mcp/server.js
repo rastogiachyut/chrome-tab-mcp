@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// MCP server (stdio) for Claude Code. Each tool call is forwarded over a local
-// Unix socket to the native host, which relays it to the Chrome extension.
+// MCP server (stdio) for Claude Code, ZCode and any MCP client. Each tool call is
+// forwarded over a local Unix socket to the native host, which relays it to the
+// Chrome extension.
 import net from "node:net";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";

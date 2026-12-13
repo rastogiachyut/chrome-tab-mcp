@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // One-step setup: registers the native messaging host with your browser(s) and the
-// MCP server with Claude Code.
+// MCP server with Claude Code and ZCode.
 //
 //   npm run setup                         auto-detect installed browsers
 //   npm run setup -- --browser=chromium   only one browser (chrome|chromium|brave|edge)
 //   npm run setup -- --no-claude          skip `claude mcp add`
+//   npm run setup -- --no-zcode           skip the ZCode config entry
 //   npm run unregister                    undo all of the above
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
@@ -61,6 +62,43 @@ const hasClaude = (() => {
   }
 })();
 
+// ZCode keeps user-scope MCP servers in ~/.zcode/cli/config.json under mcp.servers.
+// The schema is strict (unknown keys drop the server), so write only the stdio fields.
+const zcodeConfigPath = path.join(home, ".zcode", "cli", "config.json");
+const hasZcode = fs.existsSync(path.join(home, ".zcode"));
+
+function readJson(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+function registerZcode(serverPath) {
+  const cfg = fs.existsSync(zcodeConfigPath) ? readJson(zcodeConfigPath) : {};
+  cfg.mcp = cfg.mcp || {};
+  cfg.mcp.servers = cfg.mcp.servers || {};
+  cfg.mcp.servers[MCP_NAME] = {
+    type: "stdio",
+    command: process.execPath,
+    args: [serverPath],
+  };
+  fs.mkdirSync(path.dirname(zcodeConfigPath), { recursive: true });
+  fs.writeFileSync(zcodeConfigPath, JSON.stringify(cfg, null, 2) + "\n");
+  return true;
+}
+
+function unregisterZcode() {
+  if (!fs.existsSync(zcodeConfigPath)) return false;
+  const cfg = readJson(zcodeConfigPath);
+  const servers = cfg.mcp && cfg.mcp.servers;
+  if (!servers || !servers[MCP_NAME]) return false;
+  delete servers[MCP_NAME];
+  fs.writeFileSync(zcodeConfigPath, JSON.stringify(cfg, null, 2) + "\n");
+  return true;
+}
+
 if (uninstall) {
   for (const t of targets) fs.rmSync(t.file, { force: true });
   fs.rmSync(wrapper, { force: true });
@@ -70,6 +108,7 @@ if (uninstall) {
       execFileSync("claude", ["mcp", "remove", "--scope", "user", MCP_NAME], { stdio: "inherit" });
     } catch {}
   }
+  if (unregisterZcode()) console.log(`Removed "${MCP_NAME}" from ZCode (${zcodeConfigPath}).`);
   console.log("Remove the 'Claude Tab Bridge' extension from your browser's extensions page to finish.");
   process.exit(0);
 }
@@ -128,6 +167,20 @@ if (!flag("no-claude") && hasClaude) {
   }
 }
 
+let zcodeDone = false;
+if (!flag("no-zcode")) {
+  if (hasZcode) {
+    try {
+      zcodeDone = registerZcode(serverPath);
+      console.log(`✓ MCP server "${MCP_NAME}" added to ZCode (user scope: ${zcodeConfigPath})`);
+    } catch (e) {
+      console.warn(`! Could not update ${zcodeConfigPath}: ${e.message}`);
+    }
+  } else {
+    console.log("! ZCode not detected (~/.zcode missing) — skipped. Re-run setup after installing ZCode.");
+  }
+}
+
 console.log(`
 Extension id: ${extId}
 
@@ -143,4 +196,12 @@ Then register the MCP server with Claude Code:
   claude mcp add --scope user ${MCP_NAME} -- ${process.execPath} ${serverPath}
 `
 }
-Restart Claude Code and ask it to "list my tabs".`);
+${
+  zcodeDone
+    ? ""
+    : `
+To use it from ZCode, add to ~/.zcode/cli/config.json (mcp.servers):
+  "${MCP_NAME}": { "type": "stdio", "command": "${process.execPath}", "args": ["${serverPath}"] }
+`
+}
+Restart Claude Code and/or ZCode and ask either one to "list my tabs".`);
